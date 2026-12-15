@@ -169,6 +169,15 @@ def factors(n):
             if m == 1:
                 break
     if m > 1:
+        if m < 1018081:
+            # No factor below 1000, and a composite here would need
+            # two factors above 1000, whose product is at least
+            # 1009 * 1009.  So what is left is prime; skip the test.
+            out.append(m)
+            out.sort()
+            result = tuple(out)
+            _cache[n] = result
+            return result
         # A square (say of a prime near 2^31) would cost rho a full
         # search; isqrt settles it at once.  The same for a cube.
         root = isqrt(m)
